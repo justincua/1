@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>EA Mobile Bridge</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Railway Bridge</p>
+        <h1>EA Mobile Dashboard</h1>
+      </div>
+      <button id="adminToggle" class="ghost-btn">Admin</button>
+    </header>
+
+    <section class="hero-card">
+      <div class="hero-main">
+        <div>
+          <p class="muted">Bot online</p>
+          <h2 id="statBots">0</h2>
+        </div>
+        <div>
+          <p class="muted">Đang chạy</p>
+          <h2 id="statRunning">0</h2>
+        </div>
+        <div>
+          <p class="muted">Đang pause</p>
+          <h2 id="statPaused">0</h2>
+        </div>
+      </div>
+      <div class="hero-sub">
+        <div>
+          <span>Tổng balance</span>
+          <strong id="statBalance">0</strong>
+        </div>
+        <div>
+          <span>Tổng equity</span>
+          <strong id="statEquity">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <input id="searchInput" type="search" placeholder="Tìm theo bot / symbol / account" />
+      <div class="toolbar-actions">
+        <button id="refreshBtn" class="pill">Làm mới</button>
+        <span id="updatedAt" class="small-note">Chưa có dữ liệu</span>
+      </div>
+    </section>
+
+    <main id="botList" class="bot-list"></main>
+
+    <section class="storage-card">
+      <h3>Lưu dữ liệu</h3>
+      <p>
+        Server sẽ tự tạo <code>data/state.json</code>, file bot trong <code>data/bots</code>
+        và file ngày dạng <code>TENBOT_16042026.json</code> trong <code>data/daily</code>.
+      </p>
+      <p class="warn">Muốn giữ file sau khi redeploy Railway, hãy gắn Volume vào thư mục <code>/app/data</code>.</p>
+    </section>
+  </div>
+
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Mở khóa admin</h3>
+      <p>Nhập mã PIN để gửi lệnh cho bot.</p>
+      <input id="pinInput" type="password" inputmode="numeric" placeholder="PIN admin" />
+      <div class="modal-actions">
+        <button id="cancelLogin" class="ghost-btn">Hủy</button>
+        <button id="submitLogin" class="primary-btn">Mở khóa</button>
+      </div>
+      <p id="loginMsg" class="small-note"></p>
+    </div>
+  </div>
+
+  <template id="botCardTemplate">
+    <article class="bot-card">
+      <div class="bot-head">
+        <div>
+          <div class="bot-title-row">
+            <h3 class="bot-name"></h3>
+            <span class="status-chip"></span>
+          </div>
+          <p class="bot-sub"></p>
+        </div>
+        <span class="online-dot"></span>
+      </div>
+
+      <div class="mini-grid">
+        <div><span>Balance</span><strong class="balance"></strong></div>
+        <div><span>Equity</span><strong class="equity"></strong></div>
+        <div><span>Lãi ngày</span><strong class="profit"></strong></div>
+        <div><span>DD</span><strong class="dd"></strong></div>
+        <div><span>Orders</span><strong class="orders"></strong></div>
+        <div><span>Remain</span><strong class="remain"></strong></div>
+      </div>
+
+      <div class="signal-row">
+        <span class="signal-pill sigm5"></span>
+        <span class="signal-pill sigm1"></span>
+        <span class="signal-pill sigall"></span>
+      </div>
+
+      <div class="info-stack">
+        <div><span>Action</span><strong class="action"></strong></div>
+        <div><span>Hedge</span><strong class="hedge"></strong></div>
+        <div><span>File ngày</span><strong class="dailyFile"></strong></div>
+        <div><span>Cập nhật</span><strong class="seen"></strong></div>
+      </div>
+
+      <div class="admin-panel hidden">
+        <div class="admin-actions">
+          <button data-cmd="resume" class="cmd-btn">Resume</button>
+          <button data-cmd="pause" class="cmd-btn warn-btn">Pause</button>
+          <button data-cmd="close_buy" class="cmd-btn">Close Buy</button>
+          <button data-cmd="close_sell" class="cmd-btn">Close Sell</button>
+          <button data-cmd="close_loss" class="cmd-btn warn-btn">Close Loss</button>
+          <button data-cmd="close_all" class="cmd-btn danger-btn">Close All</button>
+        </div>
+        <p class="cmd-state"></p>
+      </div>
+    </article>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>

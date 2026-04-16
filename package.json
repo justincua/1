@@ -1,0 +1,12 @@
+{
+  "name": "railway-ea-dashboard",
+  "version": "1.0.0",
+  "description": "Mobile dashboard + Railway bridge for MT5 EA",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
